@@ -290,7 +290,7 @@ export default function AIBuilder() {
   ): Promise<DataChip[] | null> => {
     const u = JSON.parse(localStorage.getItem("user") || "null");
     const authToken = u?.token;
-    const base = (import.meta.env.VITE_API_BASE_URL as string) || "http://localhost:5000";
+    const base = (import.meta.env.VITE_API_BASE_URL as string) || "http://localhost:3000";
 
     try {
       const res = await fetch(`${base}/resume-data`, {
@@ -820,7 +820,7 @@ export default function AIBuilder() {
         const retained_certificate_ids = accumulated.retained_certificate_ids;
 
         const generateRes = await fetch(
-          `${(import.meta.env.VITE_API_BASE_URL as string) || "http://localhost:5000"}/generate-resume`,
+          `${(import.meta.env.VITE_API_BASE_URL as string) || "http://localhost:3000"}/generate-resume`,
           {
             method: "POST",
             headers: { "Content-Type": "application/json", Authorization: `Bearer ${authToken}` },

@@ -1,4 +1,4 @@
-import { Menu, Plus, Ticket, Share2, CalendarDays, FileText, Copy, Check, ChevronDown, Sparkles, Coins, ArrowRight, Zap } from 'lucide-react';
+import { Bell, Menu, Plus, Search, Ticket, Share2, CalendarDays, FileText, Copy, Check, ChevronDown, Sparkles, Coins, ArrowRight, Zap } from 'lucide-react';
 import { useSidebar } from '@/components/ui/sidebar';
 import { useEffect, useState, useRef, useCallback } from 'react';
 import api from '@/api';
@@ -24,7 +24,25 @@ const CREDIT_PACKS = [
     { amount: 250, base: 250, bonusPct: 10, icon: 'lg' as const, popular: false },
 ];
 
-export default function DashNav({ heading, zindex }: { heading: string; zindex?: number }) {
+interface DashNavProps {
+    heading: string;
+    zindex?: number;
+    dashboardSearch?: string;
+    onDashboardSearch?: (value: string) => void;
+    onUpcomingInterviewClick?: () => void;
+    hasUpcomingInterview?: boolean;
+    onGreetingNameChange?: (name: string) => void;
+}
+
+export default function DashNav({
+    heading,
+    zindex,
+    dashboardSearch,
+    onDashboardSearch,
+    onUpcomingInterviewClick,
+    hasUpcomingInterview = false,
+    onGreetingNameChange,
+}: DashNavProps) {
     const { toggleSidebar } = useSidebar();
     const [showProfileDropdown, setShowProfileDropdown] = useState(false);
     const [showCreditsDropdown, setShowCreditsDropdown] = useState(false);
@@ -45,13 +63,17 @@ export default function DashNav({ heading, zindex }: { heading: string; zindex?:
                 headers: { Authorization: `Bearer ${token}` },
             });
             const data = resp?.data ?? resp;
-            if (data) setProfileData(data);
+            if (data) {
+                setProfileData(data);
+                const firstName = data?.name?.first_name?.trim();
+                if (firstName) onGreetingNameChange?.(firstName);
+            }
         } catch (err) {
             console.warn('Failed to load profile data', err);
         } finally {
             setProfileLoading(false);
         }
-    }, []);
+    }, [onGreetingNameChange]);
 
     useEffect(() => {
         loadProfile();
@@ -123,10 +145,55 @@ export default function DashNav({ heading, zindex }: { heading: string; zindex?:
 
     return (
         <>
-            <nav className={`relative z-[${zindex || 50}] flex items-center justify-between px-6 py-4 bg-white border-b border-gray-200`}>
-                <div className="text-lg font-medium text-gray-700">{heading}</div>
+            <nav className={`relative z-[${zindex || 50}] flex items-center justify-between gap-5 border-b border-orange-100 bg-white px-4 py-3.5 sm:px-6`}>
+                <div className="flex min-w-0 flex-1 items-center">
+                    {!onDashboardSearch && (
+                        <div className="text-lg font-medium text-gray-700">{heading}</div>
+                    )}
+                    {onDashboardSearch && (
+                        <label className="relative hidden w-full max-w-[680px] md:block">
+                            <Search
+                                aria-hidden="true"
+                                className="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#76665b]"
+                            />
+                            <input
+                                type="search"
+                                value={dashboardSearch ?? ""}
+                                onChange={(event) => onDashboardSearch(event.target.value)}
+                                placeholder="Search dashboard actions..."
+                                aria-label="Search dashboard actions"
+                                className="h-10 w-full rounded-full border border-[#eee2d8] bg-[#fffdfb] pl-11 pr-4 text-sm text-[#30251d] outline-none transition placeholder:text-[#9b8b7f] focus:border-[#e85b00] focus:ring-2 focus:ring-[#e85b00]/15"
+                            />
+                        </label>
+                    )}
+                </div>
 
                 <div className="flex items-center gap-2">
+                    {onUpcomingInterviewClick && (
+                        <button
+                            type="button"
+                            onClick={onUpcomingInterviewClick}
+                            aria-label={
+                                hasUpcomingInterview
+                                    ? "View upcoming interview reminder"
+                                    : "Go to interview schedule"
+                            }
+                            title={
+                                hasUpcomingInterview
+                                    ? "Upcoming interview"
+                                    : "Interview schedule"
+                            }
+                            className="relative flex h-10 w-10 items-center justify-center rounded-full text-[#493a30] transition hover:bg-orange-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e85b00]"
+                        >
+                            <Bell size={19} />
+                            {hasUpcomingInterview && (
+                                <span
+                                    aria-hidden="true"
+                                    className="absolute right-1 top-1 h-2.5 w-2.5 rounded-full border-2 border-white bg-[#c94d00]"
+                                />
+                            )}
+                        </button>
+                    )}
                     {/* Profile pill + dropdown */}
                     <div className="relative" ref={dropdownRef}>
                         <button

@@ -47,10 +47,10 @@ When adding a new template to either system: create matching `Display` and `PDF`
 `src/types/resume.ts` defines the canonical resume shape (`PersonalDetails`, `EducationDetails`, `WorkExperience`, etc.) shared across the manual resume builder, templates, and PDF renderers. The AI resume builder has its own shape in `src/pages/(AIResumeBuilder)/types.ts` and converts into the shared shape via `mapInfoJsonToResumeData.ts`.
 
 ### Services layer (`src/services/`)
-Thin API wrappers around the shared `api` Axios instance (`src/api.tsx`, baseURL from `VITE_API_BASE_URL`, default `http://localhost:5000`). Mixed `.js`/`.ts` files coexist — match the existing file's extension when editing rather than converting it. Auth is passed explicitly: every authenticated call takes `(userId, token, ...)` and sets `Authorization: Bearer ${token}` per-request; there is no Axios interceptor or auth context doing this implicitly. `token`/`user` come from `localStorage` (see `App.tsx`'s `isAuthenticated`), not React context.
+Thin API wrappers around the shared `api` Axios instance (`src/api.tsx`, baseURL from `VITE_API_BASE_URL`, default `http://localhost:3000`). Mixed `.js`/`.ts` files coexist — match the existing file's extension when editing rather than converting it. Auth is passed explicitly: every authenticated call takes `(userId, token, ...)` and sets `Authorization: Bearer ${token}` per-request; there is no Axios interceptor or auth context doing this implicitly. `token`/`user` come from `localStorage` (see `App.tsx`'s `isAuthenticated`), not React context.
 
 ### Environment variables
-Vite env vars (`VITE_*`, in `.env`) configure: Razorpay keys, Cloudinary (cloud name/key/upload preset), Grok/Gemini API keys, and pricing constants (`VITE_BASE_RESUME_PRICE`, `VITE_MOCK_INTERVIEW_PRICE`, etc.). `VITE_API_BASE_URL` is commented out by default (falls back to localhost:5000).
+Vite env vars (`VITE_*`, in `.env`) configure: Razorpay keys, Cloudinary (cloud name/key/upload preset), Grok/Gemini API keys, and pricing constants (`VITE_BASE_RESUME_PRICE`, `VITE_MOCK_INTERVIEW_PRICE`, etc.). `VITE_API_BASE_URL` is commented out by default (falls back to localhost:3000).
 
 ### Deployment
 Deployed via Vercel (`vercel.json`): SPA fallback rewrites everything without a file extension to `/index.html`; `/resume-templates/*` assets get long-lived cache headers.

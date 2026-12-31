@@ -165,3 +165,42 @@
   size: A4;
   margin: 12mm;
 }
+
+.bowizzy-app-sidebar [data-sidebar="sidebar"] {
+  --sidebar: #fff8f1;
+  --sidebar-foreground: #33251b;
+  --sidebar-accent: #e85b00;
+  --sidebar-accent-foreground: #33251b;
+  --sidebar-border: #f4dfcf;
+}
+
+.bowizzy-sidebar-brand {
+  min-height: 6rem;
+}
+
+.bowizzy-sidebar-brand-logo {
+  width: 13rem;
+  max-height: 3.25rem;
+  object-fit: contain;
+}
+
+.bowizzy-app-sidebar [data-sidebar="menu-button"]:hover:not([data-active="true"]) {
+  background-color: #ffead8;
+  color: #33251b;
+}
+
+.bowizzy-app-sidebar [data-sidebar="menu-button"][data-active="true"] {
+  border-radius: 0.75rem;
+  box-shadow: 0 6px 16px rgb(232 91 0 / 18%);
+  color: #ffffff !important;
+}
+
+.bowizzy-app-sidebar [data-sidebar="menu-button"][data-active="true"] svg {
+  color: #ffffff !important;
+  stroke: #ffffff !important;
+}
+
+.bowizzy-app-sidebar [data-sidebar="group-label"] {
+  color: #33251b;
+  font-weight: 700;
+}
