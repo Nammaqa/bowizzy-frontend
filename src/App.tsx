@@ -245,7 +245,6 @@ function LayoutWrapper({ children }: { children: React.ReactNode }) {
   }, []);
 
   const isPortfolioEditor = location.pathname.includes("/portfolio/editor/");
-
   // exact match for leaf routes, prefix match for section roots like /interviews
   const isActivePath = (href: string) =>
     location.pathname === href || location.pathname.startsWith(href + "/");
@@ -253,10 +252,16 @@ function LayoutWrapper({ children }: { children: React.ReactNode }) {
   return (
     <SidebarProvider open={isPortfolioEditor ? false : undefined}>
       <WelcomeBonusManager />
-      <Sidebar className="overflow-y-auto z-50">
+      <Sidebar
+        className="bowizzy-app-sidebar overflow-y-auto z-50"
+      >
           <SidebarHeader>
-            <div className="flex items-center justify-center p-6">
-              <img src={Bowizzy} alt="Bowizzard Logo" />
+            <div className="bowizzy-sidebar-brand flex items-center justify-center p-6">
+              <img
+                src={Bowizzy}
+                alt="Bowizzy"
+                className="bowizzy-sidebar-brand-logo"
+              />
             </div>
           </SidebarHeader>
 
